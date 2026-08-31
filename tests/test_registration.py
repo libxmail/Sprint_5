@@ -2,6 +2,7 @@ from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators import TestLocators
 from helpers import generate_email, generate_password
+from urls import Urls
 
 class TestRegistration:
 
@@ -10,7 +11,7 @@ class TestRegistration:
         email = generate_email()
         password = generate_password()
 
-        driver.get("https://stellarburgers.education-services.ru/register")
+        driver.get(Urls.REGISTER_URL)
 
         driver.find_element(*TestLocators.REG_NAME_INPUT).send_keys("Sergei Fedotov")
         driver.find_element(*TestLocators.REG_EMAIL_INPUT).send_keys(email)
@@ -19,7 +20,7 @@ class TestRegistration:
 
         WebDriverWait(driver, 5).until(EC.visibility_of_element_located(TestLocators.LOGIN_BUTTON))
 
-        assert driver.current_url == "https://stellarburgers.education-services.ru/login" # Регистрация удалась, пользователь перенаправлен на страницу входа
+        assert driver.current_url == Urls.LOGIN_URL # Регистрация удалась, пользователь перенаправлен на страницу входа
 
     # Тест на невалидный пароль (менее 6 символов)
 
@@ -27,7 +28,7 @@ class TestRegistration:
         email = generate_email()
         invalid_password = "12345"
 
-        driver.get("https://stellarburgers.education-services.ru/register")
+        driver.get(Urls.REGISTER_URL)
 
         driver.find_element(*TestLocators.REG_NAME_INPUT).send_keys("Sergei Fedotov")
         driver.find_element(*TestLocators.REG_EMAIL_INPUT).send_keys(email)
