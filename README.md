@@ -7,6 +7,7 @@
 3. conftest.py — фикстуры pytest.
 4. requirements.txt — необходимые библиотеки
 5. gitignore — исключенные из гита файлы и папки
+6. urls.py - файл с константами
 6. tests — папка с тестами:
   * test_registration.py — проверка формы регистрации.
   * test_login.py — проверки 4 вариантов входа в систему.
